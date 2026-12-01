@@ -11,10 +11,10 @@
         while (bloqueSucesos.firstChild) {
             bloqueSucesos.removeChild(bloqueSucesos.firstChild);
         }
-        //bloqueSucesos.innerHTML = "";
 
-        var loadBar = document.getElementById("contenedorCarga");
-        loadBar.style.display = 'block';
+        //var loadBar = document.getElementById("contenedorCarga");
+        var loadBar = document.getElementById("contenedorRing");
+        loadBar.style.display = 'flex';
 
         var btnRecarga = document.getElementById("btnRecarga");
         btnRecarga.style.display = 'none';
