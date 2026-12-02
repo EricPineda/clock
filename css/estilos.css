@@ -37,6 +37,7 @@
     background: rgba(0, 0, 0, 0.5);
     padding: 20px;
     width: 100%;
+    box-shadow: inset 0 0 5px 1px #31303070;
 }
 
 .reloj {
@@ -47,6 +48,7 @@
     text-align: center;
     background: rgba(0, 0, 0, 0.5);
     font-weight: bold;
+    box-shadow: inset 0 0 5px 1px #31303070;
 }
 
 .reloj .caja-segundos {
@@ -65,14 +67,14 @@
     width: 40%;
     /* display: inline-block; */
     float: right;
-    box-shadow: inset 5px 0 5px -5px #29627e;
+    /*box-shadow: inset 5px 0 5px -5px #29627e;*/
+    box-shadow: inset 0 0 5px 1px #31303070;
     /*font-style: italic;*/
     color: #23bba9;
     background: radial-gradient(circle, rgb(0 0 0 / 50%), rgb(0 0 0 / 60%));
     padding: 10px;
     font-family: "Montserrat", Arial;
     margin-right: 1em;
-
     display: flex;
     flex-direction: column;
 }
@@ -118,6 +120,11 @@
 
 .contenedorSuceso {
     margin: 15px 5px 5px 5px;
+}
+
+.contenedorSuceso:hover{
+    background-color: #20d8c24c;
+    transition: 0.3s;
 }
 
 .tituloYearSuceso {
@@ -222,23 +229,24 @@
     font-size: 28px;
     text-align: center;
     overflow: hidden;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.6);
     display: flex;
     justify-content: center;
     justify-items: center;
     align-items: center;
+    border-width: 2px;
     border-style: solid;
-    border-color: rgba(0, 0, 0, 0.12);
-    transition: all 1.5s;
-    animation: iconoAnimacion 4s ease infinite;
+    border-color: rgba(0, 0, 0, 0.40);
+    transition: all 1s;
+    animation: iconoAnimacion 3s ease infinite;
     animation-play-state: paused;
     animation-fill-mode: forwards;
 }
 
 .contenedorBotones .boton:hover {
-    color: rgba(0, 0, 0, 0.608);
-    background-color: #fff;
-    border-color: rgba(178, 174, 174, 0.69);
+    color: rgba(0, 0, 0, 0.60);
+    background-color: rgba(231, 226, 226, 0.8);
+    border-color: #fff;
     /*transition: all 1s;*/
     cursor: pointer;
 }
