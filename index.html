@@ -17,9 +17,6 @@
     <link href="assets/fontawesome/css/brands.css" rel="stylesheet" />
     <link href="assets/fontawesome/css/solid.css" rel="stylesheet" />
     <!--<link rel="alternate" hreflang="es-es">-->
-
-
-
 </head>
 
 <body class="body-default">
@@ -43,11 +40,16 @@
             <i class="fa fa-refresh"></i>
         </div>
 
-    </div>
+        <svg>
+            <rect x="1.5" y="1.5" width="calc(100% - 3px)" height="calc(100% - 3px)" rx="1" pathLength="100">
+            </rect>
+        </svg>
 
+    </div>
+    
     <div class="wrap">
         <div class="widget">
-            <div class="fecha">
+            <div class="fecha" id="caja-fecha">
                 <p id="diaSemana" class="diaSemana"></p>
                 <p id="dia" class="dia"></p>
                 <p>de </p>
@@ -56,7 +58,7 @@
                 <p id="year" class="year"></p>
             </div>
 
-            <div class="reloj">
+            <div class="reloj" id="caja-reloj">
                 <p id="horas" class="horas"></p>
                 <p>:</p>
                 <p id="minutos" class="minutos"></p>
@@ -66,9 +68,7 @@
                     <p id="ampm" class="ampm"></p>
                     <p id="segundos" class="segundos"></p>
                 </div>
-
             </div>
-
         </div>
     </div>
 
@@ -80,7 +80,6 @@
             <i class="fa-regular fa-gear"></i>
         </div> -->
     </div>
-
 
     <div id="miModal" class="modal">
         <div id="flex" class="flex">
@@ -139,7 +138,6 @@
         </div>
     </div>
 
-
     <!-- 
     <div class="card">
         <div class="card-inner">
@@ -155,7 +153,6 @@
     <script src="js/dropdown.js"></script>
     <script src="js/backgrounds.js"></script>
     <script src="js/buttonAnimation.js"></script>
-
 
 </body>
 

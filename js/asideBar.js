@@ -6,7 +6,6 @@
         const mes = String(fecha.getMonth() + 1).padStart(2, '0'); // Los meses van de 0-11
         const dia = String(fecha.getDate()).padStart(2, '0');
 
-        //var asideBar = document.getElementById("asideBar");
         var bloqueSucesos = document.getElementById("bloqueSucesos");
         while (bloqueSucesos.firstChild) {
             bloqueSucesos.removeChild(bloqueSucesos.firstChild);
@@ -97,14 +96,6 @@
                             contenedorSuceso.appendChild(divisorSuceso);
                             bloqueSucesos.appendChild(contenedorSuceso); //Agregar el contenedor al bloque
 
-                            /*htmlPaises += `
-                                <div class="contenedorSuceso">
-                                <p class="tituloYearSuceso">Año: ${evento.year}</p>
-                                <p class="explicacionSuceso">${textoAcortado}</p>
-                                <p class="divisorSuceso"></p>
-                                </div>
-                            `;*/
-
                         } else {
                             return;
                         }
@@ -113,8 +104,6 @@
 
                     loadBar.style.display = 'none';
                     btnRecarga.style.display = 'flex';
-                    //bloqueSucesos.innerHTML = htmlPaises;
-
 
                 }, 1500); // 1.5 segundos de espera para simular carga
 
@@ -127,7 +116,6 @@
                 const errorMsg = document.createElement('p');
                 errorMsg.textContent = "Error al intentar obtener la información, intente más tarde.";
                 bloqueSucesos.appendChild(errorMsg);
-                //bloqueSucesos.innerHTML += "<div><p>Error al intentar obtener la información, pruebe más tarde.</p></div>";
             });
 
 
@@ -135,12 +123,9 @@
 
     obtenerSucesos();
 
-    /******************** */
+    /*********************/
     //Función para números aleatorios.
     const getRandom = (i) => {
-        //min = Math.ceil(min)
-        //max = Math.floor(max)
-        console.log("i: " + i);
         const fecha = new Date()
         a = fecha.getTime() + i;
         b = fecha.getMilliseconds();
@@ -159,14 +144,30 @@
             repeticion = Math.round(Math.random());
         }
 
-        console.log(numero);
         return numero;
-        //return Math.round(Math.random())
     }
 
     /******************** */
     document.getElementById("btnRecarga").addEventListener('click', () => {
         obtenerSucesos();
     });
+
+    /******************** */
+    // Animación de la barra lateral
+    const asideBar = document.getElementById('asideBar');
+
+    function animacionAsideBar() {
+        asideBar.classList.remove('animar');
+        void asideBar.offsetWidth;// fuerza un "reflow" para poder reiniciar la animación
+        asideBar.classList.add('animar');
+    }
+
+    // Quita la clase al terminar para que la línea desaparezca
+    asideBar.querySelector('rect').addEventListener('animationend', () => {
+        asideBar.classList.remove('animar');
+    });
+
+    animacionAsideBar();// una vez al cargar (opcional)
+    setInterval(animacionAsideBar, 10000);   
 
 }());

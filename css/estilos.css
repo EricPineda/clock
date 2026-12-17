@@ -41,6 +41,7 @@
 }
 
 .reloj {
+    position: relative;
     font-family: "Montserrat", Arial;
     padding: 20px;
     width: 100%;
@@ -49,6 +50,24 @@
     background: rgba(0, 0, 0, 0.5);
     font-weight: bold;
     box-shadow: inset 0 0 5px 1px #31303070;
+}
+
+.intermitente {
+  animation: animacionIntermitente 3.5s ease-out;
+}
+
+@keyframes animacionIntermitente {
+  0% {box-shadow: -2px -2px 7px 0px #089887e6; background: rgba(0, 0, 0, 0.50); }
+  10% {box-shadow: 2px 2px 7px 0px #089887e6; background: rgba(0, 0, 0, 0.70);}
+  20% {box-shadow: -2px -2px 7px 0px #089887e6; background: rgba(0, 0, 0, 0.50);}
+  30% {box-shadow: 2px 2px 7px 0px #089887e6; background: rgba(0, 0, 0, 0.70);}
+  40% {box-shadow: -2px -2px 7px 0px #089887e6; background: rgba(0, 0, 0, 0.50);}
+  50% {box-shadow: 2px 2px 7px 0px #089887e6; background: rgba(0, 0, 0, 0.70);}
+  60% {box-shadow: 0px 0px 10px 1px #39ffe8b1; background: rgba(0, 0, 0, 0.50);}
+  70% {box-shadow: 0px 0px 10px 1px #39ffe865; background: rgba(0, 0, 0, 0.70);}
+  80% {box-shadow: 0px 0px 10px 1px #39ffe8b1; background: rgba(0, 0, 0, 0.50);}
+  90% {box-shadow: 0px 0px 10px 1px #39ffe865; background: rgba(0, 0, 0, 0.70);}
+  100% {box-shadow: 0 0 2px #23bba98e; background: rgba(0, 0, 0, 0.50);}
 }
 
 .reloj .caja-segundos {
@@ -61,15 +80,61 @@
     display: block;
 }
 
+.minutos-animacion {
+    animation: animacionLuminoso 2.5s ease-in-out;
+}
+
+@keyframes animacionLuminoso {
+    0%, 100% { text-shadow: 0 0 0 transparent}
+    35%      { text-shadow: 7px -7px #23bba97a }
+    70%      { text-shadow: -7px 7px 10px #23bba975, 0 0 20px #23bba975, 0 0 40px #23bba975, 0 0 80px #23bba975, 0 0 160px #23bba975; }
+}
+
+.segundos::after{
+  display: block;
+  content: "";
+  width: 100%;
+  height: 4px;
+  background-color: #23bba9;
+  /*transform: scaleX(0);
+  transform-origin: left;*/
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  animation: animacion-segundos 2s ease-in-out infinite;
+}
+
+@keyframes animacion-segundos {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  50% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  50.01% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+
+  100%{
+   transform: scaleX(1);
+   transform-origin: right;
+  }
+}
+
+
 /**************/
 
 .asideBar {
+    position: relative;
     width: 40%;
-    /* display: inline-block; */
     float: right;
-    /*box-shadow: inset 5px 0 5px -5px #29627e;*/
     box-shadow: inset 0 0 5px 1px #31303070;
-    /*font-style: italic;*/
     color: #23bba9;
     background: radial-gradient(circle, rgb(0 0 0 / 50%), rgb(0 0 0 / 60%));
     padding: 10px;
@@ -78,7 +143,6 @@
     display: flex;
     flex-direction: column;
 }
-
 
 .contenedorTituloBar {
     margin-bottom: 20px;
@@ -382,6 +446,39 @@
         transform: rotate(405deg);
     }
 }
+
+/***************************************/
+
+/* SVG que se superpone a la caja y no bloquea clics */
+  .asideBar svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .asideBar rect {
+    fill: none;
+    stroke: #23bba9;
+    stroke-width: 2;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px #03907f);
+    stroke-dasharray: 10 90;      /* 15% de largo de la línea, 85% de hueco */
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+
+  /* Se activa agregando la clase "animar" desde JS */
+  .asideBar.animar rect {
+    animation: vuelta 4s linear forwards;
+  }
+
+  @keyframes vuelta {
+    0%   { stroke-dashoffset: 0;    opacity: 1; }
+    100% { stroke-dashoffset: -100; opacity: 1; }
+  }
 
 /**
 
