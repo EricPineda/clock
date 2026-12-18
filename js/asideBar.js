@@ -49,7 +49,6 @@
                         const random = getRandom(i);
                         i++;
 
-                        // if(contador < 3 && random === true){ 
                         if (contador < 3 && random == 1) {
                             contador++;
 
@@ -104,9 +103,11 @@
 
                     loadBar.style.display = 'none';
                     btnRecarga.style.display = 'flex';
+                    animacionAsideBar();
 
                 }, 1500); // 1.5 segundos de espera para simular carga
 
+                
             })
             .catch(error => {
                 console.error("❌ Error:", error);
@@ -167,7 +168,7 @@
         asideBar.classList.remove('animar');
     });
 
-    animacionAsideBar();// una vez al cargar (opcional)
-    setInterval(animacionAsideBar, 10000);   
+    //animacionAsideBar();// una vez al cargar (opcional)
+    setInterval(animacionAsideBar, 15000);   
 
 }());
