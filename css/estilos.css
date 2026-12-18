@@ -1,4 +1,4 @@
-*{
+* {
     margin: 0;
     padding: 0;
     -webkit-box-sizing: border-box;
@@ -7,88 +7,164 @@
 }
 
 
-.body-default{
+.body-default {
     color: #fff;
     font-size: 18px;
 }
 
-.wrap{
+.wrap {
     width: 90%;
     max-width: 1000px;
     /*margin:auto;*/
 }
 
-.widget{
+.widget {
     width: 40%;
     margin: 2em;
     /**margin: 32px;**/
 }
 
-.widget p{
+.widget p {
     display: inline-block;
     line-height: 1em;
 }
 
-.fecha{
+.fecha {
     font-family: "Montserrat", Arial;
     text-align: center;
     font-size: 1.5em;
     margin-bottom: 0.3125rem;
-    background: rgba(0,0,0,0.5);
+    background: rgba(0, 0, 0, 0.5);
     padding: 20px;
     width: 100%;
+    box-shadow: inset 0 0 5px 1px #31303070;
 }
 
-.reloj{
+.reloj {
+    position: relative;
     font-family: "Montserrat", Arial;
     padding: 20px;
     width: 100%;
     font-size: 4em;
     text-align: center;
-    background: rgba(0,0,0,0.5);
+    background: rgba(0, 0, 0, 0.5);
     font-weight: bold;
+    box-shadow: inset 0 0 5px 1px #31303070;
 }
 
-.reloj .caja-segundos{
+.intermitente {
+  animation: animacionIntermitente 3.5s ease-out;
+}
+
+@keyframes animacionIntermitente {
+  0%, 20%, 40% {
+    box-shadow: -2px -2px 7px 0 #1aa091e5;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+  10%, 30%, 50% {
+    box-shadow: 2px 2px 7px 0 #1aa091e5;
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+  60%, 80% {
+    box-shadow: 0 0 10px 2px #1aa091e5;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+  70%, 90% {
+    box-shadow: 0 0 10px 2px #1aa091e5;
+    background-color: rgba(0, 0, 0, 0.7);
+  }
+  100% {
+    box-shadow: inset 0 0 5px 1px #31303070;
+    background-color: rgba(0, 0, 0, 0.5);
+  }
+}
+
+.reloj .caja-segundos {
     display: inline-block;
 }
 
-.reloj .segundos, .reloj .ampm{
-    font-size:2rem;
+.reloj .segundos,
+.reloj .ampm {
+    font-size: 2rem;
     display: block;
 }
 
+.minutos-animacion {
+    animation: animacionLuminoso 2.5s ease-in-out;
+}
+
+@keyframes animacionLuminoso {
+    0%, 100% { text-shadow: 0 0 0 transparent}
+    35%      { text-shadow: 7px -7px #23bba97a }
+    70%      { text-shadow: -7px 7px 10px #23bba975, 0 0 20px #23bba975, 0 0 40px #23bba975, 0 0 80px #23bba975, 0 0 160px #23bba975; }
+}
+
+.segundos::after{
+  display: block;
+  content: "";
+  width: 100%;
+  height: 4px;
+  background-color: #23bba9;
+  /*transform: scaleX(0);
+  transform-origin: left;*/
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  animation: animacion-segundos 2s ease-in-out infinite;
+}
+
+@keyframes animacion-segundos {
+  0% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  50% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  50.01% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+
+  100%{
+   transform: scaleX(1);
+   transform-origin: right;
+  }
+}
+
+
 /**************/
 
-.asideBar{
+.asideBar {
+    position: relative;
     width: 40%;
-    /* display: inline-block; */
     float: right;
-    box-shadow: inset 5px 0 5px -5px #29627e;
-    /*font-style: italic;*/
+    box-shadow: inset 0 0 5px 1px #31303070;
     color: #23bba9;
     background: radial-gradient(circle, rgb(0 0 0 / 50%), rgb(0 0 0 / 60%));
     padding: 10px;
     font-family: "Montserrat", Arial;
     margin-right: 1em;
-
     display: flex;
     flex-direction: column;
 }
 
-
-.contenedorTituloBar{
-    margin-bottom: 25px;
+.contenedorTituloBar {
+    margin-bottom: 20px;
 }
 
-.tituloBar{
+.tituloBar {
     font-size: 26px;
     text-align: center;
     font-weight: 400;
     /*margin-bottom: 20px;*/
-    font-style:italic;
+    font-style: italic;
 
-    
+
 }
 
 .tituloBar::before {
@@ -115,31 +191,36 @@
     margin-left: -50px;
 }
 
-.contenedorSuceso{
+.contenedorSuceso {
     margin: 15px 5px 5px 5px;
 }
 
-.tituloYearSuceso{
+.contenedorSuceso:hover{
+    background-color: #20d8c24c;
+    transition: 0.3s;
+}
+
+.tituloYearSuceso {
     font-size: 18px;
     font-weight: 500;
 }
 
-.explicacionSuceso{
+.explicacionSuceso {
     font-size: 16px;
     color: rgb(205 215 218);
     font-weight: 300;
 }
 
-.divisorSuceso{
+.divisorSuceso {
     border: 1px;
     width: 100%;
     height: 1px;
     border-style: solid;
-    border-color: rgba(214, 226, 220, 0.9);
-    margin: 5px;
+    border-color: rgb(35 187 169 / 70%);
+    margin: 5px 0 5px 0;
 }
 
-.linkArticulo{
+.linkArticulo {
     margin: 5px;
     text-decoration: none;
     color: #23bba9;
@@ -148,8 +229,8 @@
 
 /********************/
 
-.contenedorCarga{
- 
+.contenedorCarga {
+
     /*background: rgba(250,240,245,0.9);*/
     width: 100%;
     height: 100%;
@@ -160,17 +241,17 @@
     margin: 25px 0 25px 0;
 }
 
-.carga{
+.carga {
     border: 5px solid #ddd;
     border-top-color: #229c78;
     border-top-style: solid;
-   
+
     height: 75px;
     width: 75px;
     border-radius: 100%;
 
-    top:0;
-    left:0;
+    top: 0;
+    left: 0;
     right: 0;
     bottom: 0;
     margin: auto;
@@ -185,17 +266,17 @@
         transform: rotate(0deg);
     }
 
-    to{
+    to {
         transform: rotate(360deg);
     }
-    
+
 }
 
 
 /****************************/
 
 
-.contenedorBotones{
+.contenedorBotones {
     /* position: absolute;
     top: 50%;
     left: 50%;
@@ -208,7 +289,7 @@
     text-align: center;
     position: relative;
     margin-left: 2em;
-    
+
 }
 
 .contenedorBotones .boton {
@@ -221,23 +302,24 @@
     font-size: 28px;
     text-align: center;
     overflow: hidden;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: rgba(0, 0, 0, 0.6);
     display: flex;
     justify-content: center;
     justify-items: center;
     align-items: center;
+    border-width: 2px;
     border-style: solid;
-    border-color: rgba(0, 0, 0, 0.12);
-    transition: all 1.5s;
-    animation: iconoAnimacion 4s ease infinite;
+    border-color: rgba(0, 0, 0, 0.40);
+    transition: all 1s;
+    animation: iconoAnimacion 3s ease infinite;
     animation-play-state: paused;
-    animation-fill-mode: forwards; 
+    animation-fill-mode: forwards;
 }
 
 .contenedorBotones .boton:hover {
-    color:rgba(0, 0, 0, 0.608);
-    background-color: #fff;
-    border-color: rgba(178, 174, 174, 0.69);
+    color: rgba(0, 0, 0, 0.60);
+    background-color: rgba(231, 226, 226, 0.8);
+    border-color: #fff;
     /*transition: all 1s;*/
     cursor: pointer;
 }
@@ -247,30 +329,30 @@
         transform: rotate(0deg);
     }
 
-    to{
+    to {
         transform: rotate(360deg);
     }
-    
+
 }
 
 /****************************/
 
-.btnRecarga{
+.btnRecarga {
     order: 99;
     align-self: center;
     margin-bottom: -2em;
-    border-radius: 100%; 
+    border-radius: 100%;
     padding: 13px;
-    border:2px solid rgba(231, 231, 231, 0.691);
-    color:white;
+    border: 2px solid rgba(231, 231, 231, 0.691);
+    color: white;
     background-color: #23bba9;
     animation: btnRecargaAnimacion 2s linear infinite;
     animation-play-state: paused;
-    animation-fill-mode: forwards; 
+    animation-fill-mode: forwards;
     display: flex;
 }
 
-.btnRecarga:hover{
+.btnRecarga:hover {
     cursor: pointer;
 }
 
@@ -280,11 +362,132 @@
         transform: rotate(0deg);
     }
 
-    to{
+    to {
         transform: rotate(360deg);
     }
 
 }
+
+/****************************/
+/* Nueva barra de carga*/
+
+.contenedorRing{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+
+}
+
+.ring {
+    position:relative;
+    width: 100px;
+    height: 100px;
+    background: transparent;
+    border: 3px solid #4b4b4b;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 100px;
+    font-size: 12px;
+    color: #2ed7ac;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px #909c22;
+    box-shadow: 0 0 20px rgba(61, 94, 87, 0.5);
+    
+}
+
+.ring:before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    width: 100%;
+    height: 100%;
+    border: 3px solid transparent;
+    border-top: 3px solid #1fa293;
+    border-right: 3px solid #229c77;
+    border-radius: 50%;
+   animation: animateC 2s linear infinite;
+    
+}
+
+.ring span {
+    display: block;
+    position: absolute;
+    top: calc(50% - 2px);
+    left: 50%;
+    width: 50%;
+    height: 4px;
+    background: transparent;
+    transform-origin: left;
+    animation: animate 2s linear infinite;
+}
+
+.ring span:before {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #6caba4;
+    top: -5px;
+    right: -5.5px;
+    box-shadow: 0 0 20px #eee;
+}
+
+@keyframes animateC {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes animate {
+    0% {
+        transform: rotate(45deg);
+    }
+
+    100% {
+        transform: rotate(405deg);
+    }
+}
+
+/***************************************/
+
+/* SVG que se superpone a la caja y no bloquea clics */
+  .asideBar svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: visible;
+  }
+
+  .asideBar rect {
+    fill: none;
+    stroke: #23bba9;
+    stroke-width: 2;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 6px #03907f);
+    stroke-dasharray: 10 90;      /* 15% de largo de la línea, 85% de hueco */
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+
+  /* Se activa agregando la clase "animar" desde JS */
+  .asideBar.animar rect {
+    animation: vuelta 4s linear forwards;
+  }
+
+  @keyframes vuelta {
+    0%   { stroke-dashoffset: 0;    opacity: 1; }
+    100% { stroke-dashoffset: -100; opacity: 1; }
+  }
 
 /**
 
@@ -333,7 +536,4 @@
   transform: rotateY(180deg);
 }
 
-
-
-/*/
-
+*/
