@@ -489,6 +489,26 @@
     100% { stroke-dashoffset: -100; opacity: 1; }
   }
 
+  .fondo-gif {
+  position: fixed;
+  inset: 0;            
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* llena todo sin deformar, recortando lo que sobre */
+  z-index: -2; 
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/*body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.293);
+  z-index: -1;
+  pointer-events: none;
+}*/
+
 /**
 
 
