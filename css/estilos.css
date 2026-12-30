@@ -272,7 +272,6 @@
 
 }
 
-
 /****************************/
 
 
@@ -297,31 +296,34 @@
     height: 70px;
     display: block;
     border-radius: 50%;
-    color: #fff;
+    color: rgba(255, 255, 255, 0.8);
     text-decoration: none;
     font-size: 28px;
     text-align: center;
     overflow: hidden;
-    background-color: rgba(0, 0, 0, 0.6);
+    background-color: rgba(0, 0, 0, 0.70);
     display: flex;
     justify-content: center;
     justify-items: center;
     align-items: center;
-    border-width: 2px;
+    /*border-width: 2.5px;
     border-style: solid;
-    border-color: rgba(0, 0, 0, 0.40);
-    transition: all 1s;
-    animation: iconoAnimacion 3s ease infinite;
+    border-color: #23bba9;*/
+    box-shadow: 0px 0px 4px 2px rgba(35, 187, 169, 0.8);
+    transition: all 0.8s;
+    animation: iconoAnimacion 3s ease-in-out infinite;
     animation-play-state: paused;
     animation-fill-mode: forwards;
 }
 
 .contenedorBotones .boton:hover {
-    color: rgba(0, 0, 0, 0.60);
-    background-color: rgba(231, 226, 226, 0.8);
-    border-color: #fff;
+    color: rgba(0, 0, 0, 0.8);
+    background-color: rgba(35, 187, 169, 0.7);
+    box-shadow: 0px 0px 4px 2px rgba(255, 255, 255, 0.8);
+    /*border-color: rgba(255, 255, 255, 0.8);*/
     /*transition: all 1s;*/
     cursor: pointer;
+    
 }
 
 @keyframes iconoAnimacion {
